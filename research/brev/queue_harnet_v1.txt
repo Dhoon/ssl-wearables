@@ -1,0 +1,8 @@
+# HARNET5/10/30 independent full fine-tuning on RecoFit v1 (34 classes), seed 42, Brev T4
+# LOG_PATH COMMAND...
+runs/prep_v1/prepare.log python research/scripts/prepare_recofit.py
+runs/smoke_adl_h10/queue.log python research/scripts/train_harnet.py --dataset adl --model harnet10 --run smoke_adl_h10 --max-epochs 3 --batch-size 32
+runs/recofit_v1_harnet10_s42/queue.log python research/scripts/train_harnet.py --model harnet10 --run recofit_v1_harnet10_s42 --seed 42
+runs/recofit_v1_harnet5_s42/queue.log python research/scripts/train_harnet.py --model harnet5 --run recofit_v1_harnet5_s42 --seed 42
+runs/recofit_v1_harnet30_s42/queue.log python research/scripts/train_harnet.py --model harnet30 --run recofit_v1_harnet30_s42 --seed 42
+runs/compare_v1_s42/queue.log python research/scripts/compare_models.py --runs runs/recofit_v1_harnet5_s42 runs/recofit_v1_harnet10_s42 runs/recofit_v1_harnet30_s42 --out runs/compare_v1_s42

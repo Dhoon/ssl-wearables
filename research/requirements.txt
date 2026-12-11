@@ -9,3 +9,4 @@ pandas>=2.0
 scikit-learn>=1.3
 matplotlib>=3.7
 tqdm>=4.65
+transforms3d>=0.4   # used by upstream sslearning/data/datautils.py (RotationAxis augmentation)
