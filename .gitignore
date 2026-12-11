@@ -76,3 +76,6 @@ tmp
 
 # env file
 .env
+
+# local research docs (papers, plans, analysis notes)
+docs/
